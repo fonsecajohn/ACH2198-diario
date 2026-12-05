@@ -1,6 +1,6 @@
 # Semana 4
 
-*por Joao Victor Fonseca Souza*
+*Joao Victor Fonseca Souza, nusp 4442884*
 
 Para essa semana, acabei precisando mudar de projeto. Depois do PR que abri na Semana 3 no OpenBB, fui acompanhar o andamento do repositório e vi que o projeto passou por uma transição recente: a empresa encerrou as operações e transferiu o repositório para a fundação sem fins lucrativos OpenBQ ([https://github.com/openbq-org/OpenBB](https://github.com/openbq-org/OpenBB)), fazendo o endereço antigo ([https://github.com/OpenBB-finance/OpenBB](https://github.com/OpenBB-finance/OpenBB)) redirecionar para lá. Desde o fim de novembro não houve novos merges, as revisões ficaram bem lentas e o meu PR #7887 segue aberto sem nenhum comentário. Como o meu objetivo aqui é conseguir interagir com mantenedores ativos e ter código revisado de verdade, achei melhor não esperar essa transição se estabilizar e procurei outro repositório.
 
