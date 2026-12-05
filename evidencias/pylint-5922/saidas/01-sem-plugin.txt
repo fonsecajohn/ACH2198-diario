@@ -1,0 +1,10 @@
+$ cd new && PYTHONPATH=. pylint --persistent=n --score=n --disable=all --enable=invalid-name,undefined-variable project
+
+************* Module bin.bad
+project\bin\bad.py:2:8: E0602: Undefined variable 'undefined_name' (undefined-variable)
+************* Module foo
+project\foo.py:2:0: C0103: Constant name "Hello" doesn't conform to UPPER_CASE naming style (invalid-name)
+project\foo.py:3:0: C0103: Constant name "foo_bar" doesn't conform to UPPER_CASE naming style (invalid-name)
+project\foo.py:4:0: C0103: Constant name "World" doesn't conform to UPPER_CASE naming style (invalid-name)
+
+[código de saída: 18]

@@ -1,0 +1,21 @@
+$ cd old && PYTHONPATH=. pylint --persistent=n --score=n --disable=all --enable=invalid-name,undefined-variable --load-plugins hello_plugin project
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\jvfon\venvs\pylint\Scripts\pylint.exe\__main__.py", line 7, in <module>
+  File "C:\Users\jvfon\OneDrive\Área de Trabalho\aex\pylint\pylint\__init__.py", line 34, in run_pylint
+    PylintRun(argv or sys.argv[1:])
+  File "C:\Users\jvfon\OneDrive\Área de Trabalho\aex\pylint\pylint\lint\run.py", line 186, in __init__
+    _config_initialization(
+  File "C:\Users\jvfon\OneDrive\Área de Trabalho\aex\pylint\pylint\config\config_initialization.py", line 151, in _config_initialization
+    linter.load_plugin_configuration()
+  File "C:\Users\jvfon\OneDrive\Área de Trabalho\aex\pylint\pylint\lint\pylinter.py", line 500, in load_plugin_configuration
+    module_or_error.load_configuration(self)
+  File "C:\Users\jvfon\OneDrive\Área de Trabalho\aex\ACH2198-diario\evidencias\pylint-5922\old\hello_plugin.py", line 19, in load_configuration
+    name_checker = get_checker(linter, NameChecker)
+                   ^^^^^^^^^^^
+NameError: name 'get_checker' is not defined. Did you mean: 'name_checker'?
+Hello world
+
+[código de saída: 1]

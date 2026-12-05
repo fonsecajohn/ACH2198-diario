@@ -1,0 +1,7 @@
+$ cd new && PYTHONPATH=. pylint --persistent=n --score=n --disable=all --enable=invalid-name,undefined-variable --load-plugins hello_plugin project
+
+Hello world
+************* Module foo
+project\foo.py:3:0: C0103: Constant name "foo_bar" doesn't conform to UPPER_CASE naming style (invalid-name)
+
+[código de saída: 16]

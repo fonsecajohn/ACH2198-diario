@@ -1,0 +1,5 @@
+$ cd old && PYTHONPATH=. pylint --persistent=n --score=n -E --load-plugins example1 project/foo.py
+
+Hello world
+
+[código de saída: 0]
