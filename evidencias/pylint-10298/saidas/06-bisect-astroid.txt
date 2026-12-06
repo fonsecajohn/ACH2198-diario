@@ -1,0 +1,89 @@
+$ git bisect start --term-old=broken --term-new=fixed; git bisect fixed v4.4.0; git bisect broken v4.3.4; git bisect run python -I sonda_astroid_10298.py <clone>
+status: waiting for both good and bad commits
+status: waiting for good commit(s), bad commit known
+Bisecting: 82 revisions left to test after this (roughly 6 steps)
+[282ec00fea43db635b3300193b1ff8471bdc5fde] Do not let raw building close a parent cycle (#3286)
+running 'python' '-I' 'C:/Users/jvfon/OneDrive/Área de Trabalho/aex/ACH2198-diario/evidencias/pylint-10298/tools/sonda_astroid_10298.py' 'C:/Users/jvfon/src/astroid'
+astroid 4.4.0-dev0 (C:\Users/jvfon/src/astroid\astroid\__init__.py): MyClass().value() -> ['None']
+Bisecting: 41 revisions left to test after this (roughly 5 steps)
+[9cc5054acdcb6213c275f45b73a2aa35446bd23e] Test that every inferred value has a name
+running 'python' '-I' 'C:/Users/jvfon/OneDrive/Área de Trabalho/aex/ACH2198-diario/evidencias/pylint-10298/tools/sonda_astroid_10298.py' 'C:/Users/jvfon/src/astroid'
+astroid 4.4.0-dev0 (C:\Users/jvfon/src/astroid\astroid\__init__.py): MyClass().value() -> ['None']
+Bisecting: 20 revisions left to test after this (roughly 4 steps)
+[55e059486586f327fb837a2ad5ad9b2a36a6ef75] Fix crash inferring a nested starred target over an opaque element (#3379)
+running 'python' '-I' 'C:/Users/jvfon/OneDrive/Área de Trabalho/aex/ACH2198-diario/evidencias/pylint-10298/tools/sonda_astroid_10298.py' 'C:/Users/jvfon/src/astroid'
+astroid 4.4.0-dev0 (C:\Users/jvfon/src/astroid\astroid\__init__.py): MyClass().value() -> ['None', '[1]']
+Bisecting: 10 revisions left to test after this (roughly 3 steps)
+[3812d3acc177028a0e37ca5a02dca139c47edcfd] Give comprehension scopes a name so qname() does not crash (#3427)
+running 'python' '-I' 'C:/Users/jvfon/OneDrive/Área de Trabalho/aex/ACH2198-diario/evidencias/pylint-10298/tools/sonda_astroid_10298.py' 'C:/Users/jvfon/src/astroid'
+astroid 4.4.0-dev0 (C:\Users/jvfon/src/astroid\astroid\__init__.py): MyClass().value() -> ['None']
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+[c8ace00254481f8e83667f712c8f6f38ebec39fc] Check the decorator name before the class body
+running 'python' '-I' 'C:/Users/jvfon/OneDrive/Área de Trabalho/aex/ACH2198-diario/evidencias/pylint-10298/tools/sonda_astroid_10298.py' 'C:/Users/jvfon/src/astroid'
+astroid 4.4.0-dev0 (C:\Users/jvfon/src/astroid\astroid\__init__.py): MyClass().value() -> ['None', '[1]']
+Bisecting: 2 revisions left to test after this (roughly 1 step)
+[219930919dfbb71f16ebf97ab3884c10c9ea13bb] Infer class attributes assigned through the class (#3351)
+running 'python' '-I' 'C:/Users/jvfon/OneDrive/Área de Trabalho/aex/ACH2198-diario/evidencias/pylint-10298/tools/sonda_astroid_10298.py' 'C:/Users/jvfon/src/astroid'
+astroid 4.4.0-dev0 (C:\Users/jvfon/src/astroid\astroid\__init__.py): MyClass().value() -> ['None', '[1]']
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[a112dc4af986a89033dfea91ac4aec575b310312] Don't use an Uninferable base for typing.Tuple / typing.Callable (#3367)
+running 'python' '-I' 'C:/Users/jvfon/OneDrive/Área de Trabalho/aex/ACH2198-diario/evidencias/pylint-10298/tools/sonda_astroid_10298.py' 'C:/Users/jvfon/src/astroid'
+astroid 4.4.0-dev0 (C:\Users/jvfon/src/astroid\astroid\__init__.py): MyClass().value() -> ['None']
+219930919dfbb71f16ebf97ab3884c10c9ea13bb is the first fixed commit
+commit 219930919dfbb71f16ebf97ab3884c10c9ea13bb
+Author: Pierre-Yves Le Borgne <pylaterreur@gmail.com>
+Date:   Sat Nov 14 09:29:21 2026 +0000
+
+    Infer class attributes assigned through the class (#3351)
+    
+    ``ClassDef.igetattr`` keeps only the attributes from the scope of the
+    first one, so that the attributes of the ancestors stay shadowed. The
+    builder registers the values assigned through the class in its locals,
+    as in ``cls.attr = value`` in a class method or ``Klass.attr = value``,
+    but their scope is the method or the module, so they were dropped. A
+    lazily initialized class attribute was inferred as its initial value
+    only, typically ``None``, and pylint reported ``unsubscriptable-object``,
+    ``unsupported-membership-test`` and similar errors on it.
+    
+    Also keep the attributes bound on the class that owns the first one.
+    
+    Refs pylint-dev/pylint#9250
+    Refs pylint-dev/pylint#9809
+    Refs pylint-dev/pylint#10082
+    Refs pylint-dev/pylint#3045
+    
+    Co-authored-by: Pierre Sassoulas <pierre.sassoulas@gmail.com>
+
+ astroid/nodes/scoped_nodes/scoped_nodes.py |  39 ++++++--
+ doc/whatsnew/fragments/3351.bugfix         |  14 +++
+ tests/test_inference.py                    | 141 +++++++++++++++++++++++++++++
+ 3 files changed, 186 insertions(+), 8 deletions(-)
+ create mode 100644 doc/whatsnew/fragments/3351.bugfix
+bisect found first bad commit
+codigo de saida: 0
+$ git bisect log
+git bisect start '--term-old=broken' '--term-new=fixed'
+# status: waiting for both good and bad commits
+# fixed: [b7147249124d929eb5df2df5e0691a2c3c08dcd3] Bump astroid to 4.4.0, update changelog
+git bisect fixed b7147249124d929eb5df2df5e0691a2c3c08dcd3
+# status: waiting for good commit(s), bad commit known
+# broken: [be377c401ea0a9b6f8c3d23184700598ae573eef] Bump astroid to 4.3.4, update changelog
+git bisect broken be377c401ea0a9b6f8c3d23184700598ae573eef
+# broken: [282ec00fea43db635b3300193b1ff8471bdc5fde] Do not let raw building close a parent cycle (#3286)
+git bisect broken 282ec00fea43db635b3300193b1ff8471bdc5fde
+# broken: [9cc5054acdcb6213c275f45b73a2aa35446bd23e] Test that every inferred value has a name
+git bisect broken 9cc5054acdcb6213c275f45b73a2aa35446bd23e
+# fixed: [55e059486586f327fb837a2ad5ad9b2a36a6ef75] Fix crash inferring a nested starred target over an opaque element (#3379)
+git bisect fixed 55e059486586f327fb837a2ad5ad9b2a36a6ef75
+# broken: [3812d3acc177028a0e37ca5a02dca139c47edcfd] Give comprehension scopes a name so qname() does not crash (#3427)
+git bisect broken 3812d3acc177028a0e37ca5a02dca139c47edcfd
+# fixed: [c8ace00254481f8e83667f712c8f6f38ebec39fc] Check the decorator name before the class body
+git bisect fixed c8ace00254481f8e83667f712c8f6f38ebec39fc
+# fixed: [219930919dfbb71f16ebf97ab3884c10c9ea13bb] Infer class attributes assigned through the class (#3351)
+git bisect fixed 219930919dfbb71f16ebf97ab3884c10c9ea13bb
+# broken: [a112dc4af986a89033dfea91ac4aec575b310312] Don't use an Uninferable base for typing.Tuple / typing.Callable (#3367)
+git bisect broken a112dc4af986a89033dfea91ac4aec575b310312
+# first fixed commit: [219930919dfbb71f16ebf97ab3884c10c9ea13bb] Infer class attributes assigned through the class (#3351)
+Your branch is up to date with 'origin/main'.
+Previous HEAD position was a112dc4a Don't use an Uninferable base for typing.Tuple / typing.Callable (#3367)
+Switched to branch 'main'

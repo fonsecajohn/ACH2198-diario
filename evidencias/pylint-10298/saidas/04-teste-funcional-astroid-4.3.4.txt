@@ -1,0 +1,30 @@
+$ python -m pytest "tests/test_functional.py::test_functional[regression_10298_class_attribute_set_in_classmethods]"  (codigo do main, astroid 4.3.4)
+pylint 4.2.0b1-dev0 de C:\Users\jvfon\OneDrive\Área de Trabalho\aex\pylint\pylint\__init__.py
+astroid 4.3.4
+============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-9.2.0, pluggy-1.7.0
+codspeed: 5.0.4 (disabled, mode: walltime, callgraph: not supported, timer_resolution: 100.0ns)
+rootdir: C:\Users\jvfon\OneDrive\Área de Trabalho\aex\pylint
+configfile: pyproject.toml
+plugins: platformdirs-4.14.9, codspeed-5.0.4, remaster-0.2.0, timeout-2.4.0
+collected 1 item
+
+tests\test_functional.py F                                               [100%]
+
+================================== FAILURES ===================================
+____ test_functional[regression_10298_class_attribute_set_in_classmethods] ____
+
+self = <pylint.testutils.lint_module_test.LintModuleTest object at 0x00000294A82DBDD0>
+
+    def runTest(self) -> None:
+>       self._runTest()
+E       AssertionError: Wrong message(s) raised for "regression_10298_class_attribute_set_in_classmethods.py":
+E       
+E       Unexpected in testdata:
+E         26: not-an-iterable (times 1)
+
+pylint\testutils\lint_module_test.py:145: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_functional.py::test_functional[regression_10298_class_attribute_set_in_classmethods]
+============================== 1 failed in 0.85s ==============================
+codigo de saida: 1

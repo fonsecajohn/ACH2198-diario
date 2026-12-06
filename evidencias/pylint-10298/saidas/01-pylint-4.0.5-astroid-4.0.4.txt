@@ -1,0 +1,7 @@
+$ pylint --persistent=n --score=n regression_10298_class_attribute_set_in_classmethods.py
+pylint 4.0.5
+astroid 4.0.4
+Python 3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]
+************* Module regression_10298_class_attribute_set_in_classmethods
+regression_10298_class_attribute_set_in_classmethods.py:26:9: E1133: Non-iterable value MyClass().value() is used in an iterating context (not-an-iterable)
+codigo de saida: 2

@@ -1,0 +1,5 @@
+$ pylint --persistent=n --score=n regression_10298_class_attribute_set_in_classmethods.py
+pylint 4.2.0b1-dev0
+astroid 4.4.1
+Python 3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]
+codigo de saida: 0
