@@ -1,0 +1,30 @@
+$ PYTHONPATH=$PYD python -m pytest -p no:cacheprovider "tests/test_functional.py::test_functional[dataclass_with_field]"   # no main
+# PYD = pasta com pydantic 2.14.4 instalado via 'pip install --target', usada so por PYTHONPATH
+pydantic 2.14.4
+============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-9.2.0, pluggy-1.7.0
+codspeed: 5.0.4 (disabled, mode: walltime, callgraph: not supported, timer_resolution: 100.0ns)
+rootdir: C:\Users\jvfon\OneDrive\Área de Trabalho\aex\pylint
+configfile: pyproject.toml
+plugins: platformdirs-4.14.9, codspeed-5.0.4, remaster-0.1.0, timeout-2.4.0
+collected 1 item
+
+tests\test_functional.py F                                               [100%]
+
+================================== FAILURES ===================================
+____________________ test_functional[dataclass_with_field] ____________________
+
+self = <pylint.testutils.lint_module_test.LintModuleTest object at 0x0000028ED7E3EF90>
+
+    def runTest(self) -> None:
+>       self._runTest()
+E       AssertionError: Wrong message(s) raised for "dataclass_with_field.py":
+E       
+E       Expected in testdata:
+E          7: import-error (times 1)
+
+pylint\testutils\lint_module_test.py:145: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_functional.py::test_functional[dataclass_with_field] - Asse...
+============================== 1 failed in 2.41s ==============================
+codigo de saida: 1

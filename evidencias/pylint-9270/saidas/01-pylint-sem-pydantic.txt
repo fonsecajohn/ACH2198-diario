@@ -1,0 +1,5 @@
+$ python -m pylint --persistent=n --score=n dataclass_with_field_antes.py
+pydantic nao instalado
+************* Module dataclass_with_field_antes
+dataclass_with_field_antes.py:7:0: E0401: Unable to import 'pydantic.dataclasses' (import-error)
+codigo de saida: 2

@@ -1,0 +1,16 @@
+$ python -m pytest -rs -p no:cacheprovider "tests/test_functional.py::test_functional[dataclass_with_field]"   # na branch tests/9270-pydantic
+pydantic nao instalado
+============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-9.2.0, pluggy-1.7.0
+codspeed: 5.0.4 (disabled, mode: walltime, callgraph: not supported, timer_resolution: 100.0ns)
+rootdir: C:\Users\jvfon\OneDrive\Área de Trabalho\aex\pylint
+configfile: pyproject.toml
+plugins: platformdirs-4.14.9, codspeed-5.0.4, remaster-0.1.0, timeout-2.4.0
+collected 1 item
+
+tests\test_functional.py s                                               [100%]
+
+=========================== short test summary info ===========================
+SKIPPED [1] pylint\testutils\lint_module_test.py:127: Requires pydantic to be present.
+============================= 1 skipped in 0.52s ==============================
+codigo de saida: 0

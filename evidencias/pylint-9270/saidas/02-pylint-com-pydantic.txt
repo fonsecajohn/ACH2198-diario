@@ -1,0 +1,4 @@
+$ PYTHONPATH=$PYD python -m pylint --persistent=n --score=n dataclass_with_field_antes.py
+# PYD = pasta com pydantic 2.14.4 instalado via 'pip install --target', usada so por PYTHONPATH
+pydantic 2.14.4
+codigo de saida: 0
