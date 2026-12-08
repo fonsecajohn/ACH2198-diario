@@ -1,0 +1,77 @@
+ doc/whatsnew/fragments/9908.false_positive         |  5 ++++
+ pylint/checkers/typecheck.py                       |  5 ++++
+ .../invalid_sequence_index_postponed_evaluation.py | 32 ++++++++++++++++++++++
+ ...invalid_sequence_index_postponed_evaluation.txt |  1 +
+ 4 files changed, 43 insertions(+)
+diff --git a/doc/whatsnew/fragments/9908.false_positive b/doc/whatsnew/fragments/9908.false_positive
+new file mode 100644
+index 000000000..bb9b29b70
+--- /dev/null
++++ b/doc/whatsnew/fragments/9908.false_positive
+@@ -0,0 +1,5 @@
++Fix a false positive for ``invalid-sequence-index`` on a type alias defined as a string,
++such as ``Alias: TypeAlias = "list[T]"``, when it is subscripted in a type annotation
++with postponed evaluation of annotations.
++
++Closes #9908
+diff --git a/pylint/checkers/typecheck.py b/pylint/checkers/typecheck.py
+index b54e319dd..fa2a5be18 100644
+--- a/pylint/checkers/typecheck.py
++++ b/pylint/checkers/typecheck.py
+@@ -1898,6 +1898,11 @@ accessed. Python regular expressions are accepted.",
+         # Look for index operations where the parent is a sequence type.
+         # If the types can be determined, only allow indices to be int,
+         # slice or instances with __index__.
++        if self._postponed_evaluation_enabled and is_node_in_type_annotation_context(
++            subscript
++        ):
++            return None
++
+         parent_type = safe_infer(subscript.value)
+         if not (
+             isinstance(parent_type, (nodes.ClassDef, astroid.Instance))
+diff --git a/tests/functional/i/invalid/invalid_sequence_index_postponed_evaluation.py b/tests/functional/i/invalid/invalid_sequence_index_postponed_evaluation.py
+new file mode 100644
+index 000000000..0d2275133
+--- /dev/null
++++ b/tests/functional/i/invalid/invalid_sequence_index_postponed_evaluation.py
+@@ -0,0 +1,32 @@
++"""Regression test for https://github.com/pylint-dev/pylint/issues/9908
++
++With postponed evaluation of annotations, a type alias defined as a string
++is not indexed at runtime when it is used inside an annotation.
++"""
++
++# pylint: disable=missing-function-docstring,missing-class-docstring,too-few-public-methods
++from __future__ import annotations
++
++from typing import TypeAlias, TypeVar
++
++T = TypeVar("T")
++
++StrAlias: TypeAlias = "list[T]"
++
++annotated_variable: StrAlias[int]
++
++
++def function_argument(value: StrAlias[int]) -> None:
++    print(value)
++
++
++def function_return() -> StrAlias[int]:
++    return []
++
++
++class ClassAttribute:
++    attribute: StrAlias[int]
++
++
++# Outside of an annotation, the string is indexed at runtime.
++NOT_AN_ANNOTATION = StrAlias[int]  # [invalid-sequence-index]
+diff --git a/tests/functional/i/invalid/invalid_sequence_index_postponed_evaluation.txt b/tests/functional/i/invalid/invalid_sequence_index_postponed_evaluation.txt
+new file mode 100644
+index 000000000..eb6dfb9be
+--- /dev/null
++++ b/tests/functional/i/invalid/invalid_sequence_index_postponed_evaluation.txt
+@@ -0,0 +1 @@
++invalid-sequence-index:32:20:32:33::Sequence index is not an int, slice, or instance with __index__:UNDEFINED

@@ -8,3 +8,4 @@ Diário semanal da disciplina ACH2198 sobre minhas contribuições para o [OpenB
 - [Semana 4](semana-04.md)
 - [Semana 5](semana-05.md)
 - [Semana 6](semana-06.md)
+- [Semana 7](semana-07.md)

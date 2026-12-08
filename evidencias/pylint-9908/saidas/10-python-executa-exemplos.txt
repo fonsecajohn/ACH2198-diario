@@ -1,0 +1,2 @@
+$ python -X utf8 -I exemplo1_issue_9908.py && python -X utf8 -I exemplo2_issue_9908.py
+codigo de saida: 0

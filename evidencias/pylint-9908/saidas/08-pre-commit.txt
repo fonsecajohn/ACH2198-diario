@@ -1,0 +1,29 @@
+$ pre-commit run --files pylint/checkers/typecheck.py tests/functional/i/invalid/invalid_sequence_index_postponed_evaluation.py tests/functional/i/invalid/invalid_sequence_index_postponed_evaluation.txt doc/whatsnew/fragments/9908.false_positive
+trim trailing whitespace.................................................Passed
+mixed line ending........................................................Passed
+fix end of files.........................................................Passed
+zizmor...............................................(no files to check)Skipped
+ruff check...............................................................Passed
+ruff-doc.............................................(no files to check)Skipped
+copyright-notice.........................................................Passed
+isort....................................................................Passed
+black....................................................................Passed
+black-doc............................................(no files to check)Skipped
+black-disable-checker....................................................Passed
+pylint...................................................................Passed
+Check newsfragments......................................................Failed
+- hook id: check-newsfragments
+- exit code: 9009
+
+Python não foi encontrado; executar sem argumentos para instalar do Microsoft Store ou desabilitar este atalho em Configurações > Aplicativos > Configurações avançadas do aplicativo > Aliases de execução do aplicativo.
+
+No direct dependency in the package metadata.........(no files to check)Skipped
+rstcheck.............................................(no files to check)Skipped
+mypy.....................................................................Passed
+prettier.................................................................Passed
+pydocstringformatter.....................................................Passed
+bandit...................................................................Passed
+codespell................................................................Passed
+pyproject-fmt........................................(no files to check)Skipped
+Validate pyproject.toml..............................(no files to check)Skipped
+codigo de saida: 1

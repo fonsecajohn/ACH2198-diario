@@ -1,0 +1,8 @@
+$ python -X utf8 -I invalid_sequence_index_postponed_evaluation.py
+Python 3.12.7
+Traceback (most recent call last):
+  File "C:\Users\jvfon\OneDrive\Área de Trabalho\aex\ACH2198-diario\evidencias\pylint-9908\invalid_sequence_index_postponed_evaluation.py", line 32, in <module>
+    NOT_AN_ANNOTATION = StrAlias[int]  # [invalid-sequence-index]
+                        ~~~~~~~~^^^^^
+TypeError: string indices must be integers, not 'type'
+codigo de saida: 1

@@ -1,0 +1,31 @@
+$ python -m pytest -p no:cacheprovider "tests/test_functional.py::test_functional[invalid_sequence_index_postponed_evaluation]"   # sem a correcao
+============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-9.2.0, pluggy-1.7.0
+codspeed: 5.0.4 (disabled, mode: walltime, callgraph: not supported, timer_resolution: 100.0ns)
+rootdir: C:\Users\jvfon\OneDrive\Área de Trabalho\aex\pylint
+configfile: pyproject.toml
+plugins: platformdirs-4.14.9, codspeed-5.0.4, cov-7.1.0, remaster-0.2.0, timeout-2.4.0, xdist-3.8.0
+collected 1 item
+
+tests\test_functional.py F                                               [100%]
+
+================================== FAILURES ===================================
+________ test_functional[invalid_sequence_index_postponed_evaluation] _________
+
+self = <pylint.testutils.lint_module_test.LintModuleTest object at 0x0000023298013890>
+
+    def runTest(self) -> None:
+>       self._runTest()
+E       AssertionError: Wrong message(s) raised for "invalid_sequence_index_postponed_evaluation.py":
+E       
+E       Unexpected in testdata:
+E         16: invalid-sequence-index (times 1)
+E         19: invalid-sequence-index (times 1)
+E         23: invalid-sequence-index (times 1)
+E         28: invalid-sequence-index (times 1)
+
+pylint\testutils\lint_module_test.py:145: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_functional.py::test_functional[invalid_sequence_index_postponed_evaluation]
+============================== 1 failed in 1.03s ==============================
+codigo de saida: 1

@@ -1,0 +1,9 @@
+$ python -m pylint --persistent=n --score=n exemplo1_issue_9908.py exemplo2_issue_9908.py   # sem a correcao (codigo do main)
+pylint 4.2.0b2-dev0
+astroid 4.4.1
+Python 3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]
+************* Module exemplo1_issue_9908
+exemplo1_issue_9908.py:12:4: E1126: Sequence index is not an int, slice, or instance with __index__ (invalid-sequence-index)
+************* Module exemplo2_issue_9908
+exemplo2_issue_9908.py:14:26: E1126: Sequence index is not an int, slice, or instance with __index__ (invalid-sequence-index)
+codigo de saida: 2
