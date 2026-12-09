@@ -1,0 +1,8 @@
+$ python -m pytest -p no:cacheprovider tests/checkers/unittest_typecheck.py
+collected 9 items
+
+tests\checkers\unittest_typecheck.py .........                           [100%]
+
+============================== 9 passed in 0.65s ==============================
+(saida cortada: ultimas 5 linhas)
+codigo de saida: 0

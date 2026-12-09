@@ -1,0 +1,3 @@
+$ python -m pylint --persistent=n --score=n --disable=all --enable=isinstance-second-argument-not-valid-type -j 4 $(cat 12-stdlib-arquivos.txt)   # na pasta Lib do Python 3.12
+# 557 arquivos .py da biblioteca padrao (sem test/, tests/, site-packages/, idlelib/, lib2to3/)
+codigo de saida: 0

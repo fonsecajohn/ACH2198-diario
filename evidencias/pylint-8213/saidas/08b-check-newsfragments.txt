@@ -1,0 +1,4 @@
+$ python -m script.check_newsfragments --verbose doc/whatsnew/fragments/8213.false_negative
+# mesmo script do hook check-newsfragments, que chama 'python3' (nao existe no venv do Windows)
+Checked 'doc\whatsnew\fragments\8213.false_negative': LGTM 🤖👍
+codigo de saida: 0

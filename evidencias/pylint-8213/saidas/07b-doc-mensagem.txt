@@ -1,0 +1,8 @@
+$ python -m pytest -p no:cacheprovider doc/test_messages_documentation.py -k isinstance-second-argument
+collected 864 items / 862 deselected / 2 selected
+
+doc\test_messages_documentation.py ..                                    [100%]
+
+====================== 2 passed, 862 deselected in 0.68s ======================
+(saida cortada: ultimas 5 linhas)
+codigo de saida: 0

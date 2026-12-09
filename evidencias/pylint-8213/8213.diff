@@ -1,0 +1,105 @@
+ doc/whatsnew/fragments/8213.false_negative         |  5 ++++
+ pylint/checkers/typecheck.py                       |  7 +++++
+ .../i/isinstance_second_argument_py310.py          | 30 +++++++++++++++++++---
+ .../i/isinstance_second_argument_py310.txt         | 12 ++++++---
+ 4 files changed, 48 insertions(+), 6 deletions(-)
+diff --git a/doc/whatsnew/fragments/8213.false_negative b/doc/whatsnew/fragments/8213.false_negative
+new file mode 100644
+index 000000000..a978d2eed
+--- /dev/null
++++ b/doc/whatsnew/fragments/8213.false_negative
+@@ -0,0 +1,5 @@
++Fix a false negative for ``isinstance-second-argument-not-valid-type`` when the
++second argument is a parameterized generic, for example ``list[int]`` or
++``typing.List[int]``, which raises a ``TypeError`` at runtime.
++
++Closes #8213
+diff --git a/pylint/checkers/typecheck.py b/pylint/checkers/typecheck.py
+index b54e319dd..5311706d8 100644
+--- a/pylint/checkers/typecheck.py
++++ b/pylint/checkers/typecheck.py
+@@ -887,6 +887,13 @@ def _is_invalid_isinstance_type(arg: nodes.NodeNG) -> bool:
+             _is_invalid_isinstance_type(elt) and not is_none(elt)
+             for elt in (arg.left, arg.right)
+         )
++    if isinstance(arg, nodes.Subscript):
++        # Parameterized generics like ``list[int]`` raise a TypeError, but astroid
++        # infers them to the plain class, so look at the subscripted value instead.
++        # ``typing.Union`` is a class on Python 3.14+ and ``Union[int, str]`` is valid.
++        value = utils.safe_infer(arg.value)
++        if isinstance(value, nodes.ClassDef) and value.qname() != "typing.Union":
++            return True
+     match inferred := utils.safe_infer(arg):
+         case _ if not inferred:
+             # Cannot infer it so skip it.
+diff --git a/tests/functional/i/isinstance_second_argument_py310.py b/tests/functional/i/isinstance_second_argument_py310.py
+index ad2033b31..6cc95b199 100644
+--- a/tests/functional/i/isinstance_second_argument_py310.py
++++ b/tests/functional/i/isinstance_second_argument_py310.py
+@@ -1,4 +1,8 @@
+ """Tests for invalid isinstance with compound types"""
++# pylint: disable=too-few-public-methods
++
++import collections.abc
++import typing
+ 
+ # True negatives
+ isinstance(0, int | str)
+@@ -15,17 +19,37 @@ isinstance(0, IntOrNone)
+ ListOrDict = list | dict
+ isinstance(0, (float | ListOrDict) | IntOrStr)
+ 
++# Subscripts that are valid at runtime
++isinstance(0, typing.Union[int, str])
++isinstance(0, typing.Optional[int])
++CLASSES = (int, str)
++isinstance(0, CLASSES[0])
++
+ # True positives
+ isinstance(0, int | 5)  # [isinstance-second-argument-not-valid-type]
+ isinstance(0, str | 5 | int)  # [isinstance-second-argument-not-valid-type]
+ INT = 5
+ isinstance(0, INT | int)  # [isinstance-second-argument-not-valid-type]
+ 
++# Parameterized generics raise a TypeError at runtime
++T = typing.TypeVar("T")
++
++
++class Box(typing.Generic[T]):
++    """A generic class."""
++
++
++isinstance(0, list[int])  # [isinstance-second-argument-not-valid-type]
++isinstance(0, typing.List[int])  # [isinstance-second-argument-not-valid-type]
++isinstance(0, collections.abc.Iterable[int])  # [isinstance-second-argument-not-valid-type]
++isinstance(0, Box[int])  # [isinstance-second-argument-not-valid-type]
++isinstance(0, list[int] | None)  # [isinstance-second-argument-not-valid-type]
++isinstance(0, (list[int], str))  # [isinstance-second-argument-not-valid-type]
++
+ 
+ # FALSE NEGATIVES
+ 
+-# Parameterized generics will raise type errors at runtime.
+-# Warnings should be raised, but aren't (yet).
+-isinstance(0, list[int])
++# astroid infers the alias to the plain class ``list``, so the subscript
++# is lost and no warning is raised (yet).
+ ListOfInts = list[int]
+ isinstance(0, ListOfInts)
+diff --git a/tests/functional/i/isinstance_second_argument_py310.txt b/tests/functional/i/isinstance_second_argument_py310.txt
+index aa50da29d..15500d341 100644
+--- a/tests/functional/i/isinstance_second_argument_py310.txt
++++ b/tests/functional/i/isinstance_second_argument_py310.txt
+@@ -1,3 +1,9 @@
+-isinstance-second-argument-not-valid-type:19:0:19:22::Second argument of isinstance is not a type:INFERENCE
+-isinstance-second-argument-not-valid-type:20:0:20:28::Second argument of isinstance is not a type:INFERENCE
+-isinstance-second-argument-not-valid-type:22:0:22:24::Second argument of isinstance is not a type:INFERENCE
++isinstance-second-argument-not-valid-type:29:0:29:22::Second argument of isinstance is not a type:INFERENCE
++isinstance-second-argument-not-valid-type:30:0:30:28::Second argument of isinstance is not a type:INFERENCE
++isinstance-second-argument-not-valid-type:32:0:32:24::Second argument of isinstance is not a type:INFERENCE
++isinstance-second-argument-not-valid-type:42:0:42:24::Second argument of isinstance is not a type:INFERENCE
++isinstance-second-argument-not-valid-type:43:0:43:31::Second argument of isinstance is not a type:INFERENCE
++isinstance-second-argument-not-valid-type:44:0:44:44::Second argument of isinstance is not a type:INFERENCE
++isinstance-second-argument-not-valid-type:45:0:45:23::Second argument of isinstance is not a type:INFERENCE
++isinstance-second-argument-not-valid-type:46:0:46:31::Second argument of isinstance is not a type:INFERENCE
++isinstance-second-argument-not-valid-type:47:0:47:31::Second argument of isinstance is not a type:INFERENCE

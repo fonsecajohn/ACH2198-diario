@@ -1,0 +1,7 @@
+$ python -X utf8 -I exemplo_issue_8213.py
+Python 3.12.7
+Traceback (most recent call last):
+  File "C:\Users\jvfon\OneDrive\Área de Trabalho\aex\ACH2198-diario\evidencias\pylint-8213\exemplo_issue_8213.py", line 2, in <module>
+    isinstance(0, list[int])
+TypeError: isinstance() argument 2 cannot be a parameterized generic
+codigo de saida: 1

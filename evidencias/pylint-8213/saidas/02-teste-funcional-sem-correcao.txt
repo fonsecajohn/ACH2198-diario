@@ -1,0 +1,33 @@
+$ python -m pytest -p no:cacheprovider "tests/test_functional.py::test_functional[isinstance_second_argument_py310]"   # sem a correcao
+============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-9.2.0, pluggy-1.7.0
+codspeed: 5.0.4 (disabled, mode: walltime, callgraph: not supported, timer_resolution: 100.0ns)
+rootdir: C:\Users\jvfon\OneDrive\Área de Trabalho\aex\pylint
+configfile: pyproject.toml
+plugins: platformdirs-4.14.9, codspeed-5.0.4, cov-7.1.0, remaster-0.2.0, timeout-2.4.0, xdist-3.8.0
+collected 1 item
+
+tests\test_functional.py F                                               [100%]
+
+================================== FAILURES ===================================
+______________ test_functional[isinstance_second_argument_py310] ______________
+
+self = <pylint.testutils.lint_module_test.LintModuleTest object at 0x000001DD7E4A7A40>
+
+    def runTest(self) -> None:
+>       self._runTest()
+E       AssertionError: Wrong message(s) raised for "isinstance_second_argument_py310.py":
+E       
+E       Expected in testdata:
+E         42: isinstance-second-argument-not-valid-type (times 1)
+E         43: isinstance-second-argument-not-valid-type (times 1)
+E         44: isinstance-second-argument-not-valid-type (times 1)
+E         45: isinstance-second-argument-not-valid-type (times 1)
+E         46: isinstance-second-argument-not-valid-type (times 1)
+E         47: isinstance-second-argument-not-valid-type (times 1)
+
+pylint\testutils\lint_module_test.py:145: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_functional.py::test_functional[isinstance_second_argument_py310]
+============================== 1 failed in 2.49s ==============================
+codigo de saida: 1

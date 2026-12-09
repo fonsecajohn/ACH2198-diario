@@ -1,0 +1,2 @@
+$ python -m pylint --persistent=n --score=n --disable=all --enable=isinstance-second-argument-not-valid-type -j 0 --ignore-paths="tests[/\\](functional|regrtest_data|input|data|pyreverse[/\\]data|reporters[/\\]junit_data)" pylint script tests
+codigo de saida: 0

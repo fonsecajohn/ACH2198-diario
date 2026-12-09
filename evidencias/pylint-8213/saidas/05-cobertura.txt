@@ -1,0 +1,23 @@
+$ python -m pytest -p no:cacheprovider --cov=pylint --cov-branch --cov-report=term-missing tests/test_functional.py -k isinstance_second_argument
+Name                                                             Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------------------------------------------
+pylint\checkers\typecheck.py                                      1046    727    574     48    25%   134, 144-146, 152-160, 164-182, 197-225, 448-453, 461-473, 499-569, 575-592, 598-647, 655-656, 664, 678->680, 683, 685, 689, 701-704, 714-717, 722, 731-734, 739-744, 752-765, 769-770, 789-823, 827-831, 853-872, 876, 900, 1111-1114, 1121-1127, 1135-1141, 1147-1160, 1165-1166, 1169, 1191, 1196, 1200-1201, 1218, 1227, 1242, 1248, 1252-1285, 1295, 1300, 1303-1304, 1310-1321, 1333-1350, 1375-1419, 1425, 1446-1453, 1457-1466, 1474-1487, 1506-1534, 1550-1580, 1585, 1595-1603, 1624-1627, 1636-1839, 1853-1902, 1919, 1921, 1932, 1945, 1949, 1954-1971, 1986-2002, 2006-2068, 2074-2172, 2183, 2195-2230, 2241-2246, 2251-2259, 2268-2279, 2292, 2300, 2303-2310, 2313-2321, 2327-2332, 2338, 2347-2349, 2371, 2375-2376, 2387-2392, 2395-2396, 2399, 2404, 2411, 2419, 2423-2443, 2447, 2450-2458, 2492-2507, 2510-2516, 2519-2527, 2531, 2535, 2539-2541, 2546, 2548, 2551-2552, 2557-2560, 2564, 2568-2572, 2576, 2580
+------------------------------------------------------------------------------------------------------------
+TOTAL                                                            21426  14121   9492    735    28%
+===================== 2 passed, 1046 deselected in 7.49s ======================
+(saida filtrada: so o cabecalho, a linha de typecheck.py e o resumo)
+codigo de saida: 0
+
+# linhas novas em typecheck.py (890 a 896): nao aparecem em Missing nem como desvio parcial (890->... ou 895->...)
+886:        return any(
+887:            _is_invalid_isinstance_type(elt) and not is_none(elt)
+888:            for elt in (arg.left, arg.right)
+889:        )
+890:    if isinstance(arg, nodes.Subscript):
+891:        # Parameterized generics like ``list[int]`` raise a TypeError, but astroid
+892:        # infers them to the plain class, so look at the subscripted value instead.
+893:        # ``typing.Union`` is a class on Python 3.14+ and ``Union[int, str]`` is valid.
+894:        value = utils.safe_infer(arg.value)
+895:        if isinstance(value, nodes.ClassDef) and value.qname() != "typing.Union":
+896:            return True
+897:    match inferred := utils.safe_infer(arg):
